@@ -18,6 +18,9 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
+          fingerprint: ${{ secrets.SSH_FINGERPRINT }}
+          debug: true # 에러 원인을 더 자세히 보기 위해 추가
+          script_stop: true
           script: |
             # 1. 경로 소유권 설정 (최초 1회 필요)
             sudo chown -R ec2-user:ec2-user /usr/share/nginx/html
