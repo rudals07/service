@@ -21,6 +21,9 @@ jobs:
           script: |
             # 서비스용 EC2에서 실행될 배포 스크립트
             cd /usr/share/nginx/html  # 실제 소스 경로로 수정
+            # 2. git pull을 하기 전에 충돌을 방지하기 위해 현재 변경사항 초기화 (선택사항)
+            # git fetch --all
+            # git reset --hard origin/main
             sudo git pull origin main
             # 필요 시 서비스 재시작 (예: Nginx)
             # sudo systemctl restart nginx
