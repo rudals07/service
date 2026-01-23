@@ -20,7 +20,7 @@ jobs:
           port: 22
           script: |
             # 서비스용 EC2에서 실행될 배포 스크립트
-            cd /user/share/nginx/html  # 실제 소스 경로로 수정
+            cd /var/www/html  # 실제 소스 경로로 수정
             sudo git pull origin main
             # 필요 시 서비스 재시작 (예: Nginx)
             # sudo systemctl restart nginx
