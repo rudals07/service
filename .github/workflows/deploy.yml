@@ -22,18 +22,11 @@ jobs:
           debug: true # 에러 원인을 더 자세히 보기 위해 추가
           script_stop: true
           script: |
-            # 1. 경로 소유권 설정 (최초 1회 필요)
             sudo chown -R ec2-user:ec2-user /usr/share/nginx/html
-            
-            # 2. 경로 이동
             cd /usr/share/nginx/html
             
-            # 3. 만약 git 설정이 안되어 있다면 초기화
-            if [ ! -d ".git" ]; then
-              sudo git init
-              sudo git remote add origin https://github.com/${{ github.repository }}.git
-            fi
+            # 리모트 설정을 다시 잡습니다.
+            sudo git remote set-url origin https://github.com/rudals07/service.git
             
-            # 4. 최신 코드 강제 동기화 (충돌 방지)
             sudo git fetch --all
             sudo git reset --hard origin/main
