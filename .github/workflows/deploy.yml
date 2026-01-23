@@ -1,17 +1,4 @@
-name: CI/CD Pipeline
-
-on:
-  push:
-    branches: [ "main" ] # main 브랜치 push 시 실행
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Deploy to Service VPC EC2
+- name: Deploy to Service VPC EC2
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -19,13 +6,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
-            # 서비스용 EC2에서 실행될 배포 스크립트
-            cd /usr/share/nginx/html  # 실제 소스 경로로 수정
-            # 2. git pull을 하기 전에 충돌을 방지하기 위해 현재 변경사항 초기화 (선택사항)
+            sudo chown -R ec2-user:ec2-user /usr/share/nginx/html
+            cd /usr/share/nginx/html
             sudo git fetch --all
             sudo git reset --hard origin/main
-
-            sudo chown -R ec2-user:ec2-user /usr/share/nginx/html
-            sudo git pull origin main
-            # 필요 시 서비스 재시작 (예: Nginx)
-            # sudo systemctl restart nginx
